@@ -26,6 +26,16 @@
 - Keep the fix minimal and scoped to the root cause; don't refactor unrelated code in the same change.
 - In the summary, state the root cause, the test added, and how you verified it.
 
+## Release builds
+- Before any build is uploaded to a store (Play Store, App Store, TestFlight, internal testing), test the **release build itself**. A passing debug build proves nothing about release.
+  - Release builds differ: code shrinking/obfuscation (R8/ProGuard) can strip classes, release signing and its SHA keys (Firebase, Google Sign-In, Maps), production config/flavor and env values, `kDebugMode`/assert-only code paths, and network rules (cleartext HTTP).
+- How:
+  - Build the exact artifact being uploaded (same flavor, same config, same version), e.g. `fvm flutter build appbundle --release`.
+  - Install that build on a real device (Android: `bundletool` from the .aab, or `fvm flutter run --release`; iOS: an archive via TestFlight).
+  - Smoke-test the critical flows: launch, login, main screens, payments/purchases, push notifications, anything using native SDKs.
+  - Check logs for crashes or missing-class errors.
+- Report what was tested and on which device. If the release build could not be run, say so plainly and do not upload or claim it works.
+
 ## Context Re-Entry & Handoff Protocol
 
 I juggle multiple concurrent projects and agents. End every turn that involves code changes or a pending decision with this exact structure (skip it for quick questions and explanations):
