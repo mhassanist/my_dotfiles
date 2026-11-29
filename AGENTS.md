@@ -36,6 +36,19 @@
   - Check logs for crashes or missing-class errors.
 - Report what was tested and on which device. If the release build could not be run, say so plainly and do not upload or claim it works.
 
+## App Store submissions: App Review notes
+- Apple now sends new apps a templated "Guideline 2.1 – Information Needed" request, and the review waits (a week or more) until it's answered. Answer it up front so it isn't sent.
+- Before any App Store submission (new app or update), the **App Review Information → Notes** field must contain all of:
+  1. A link to (or mention of an attached) screen recording on a **physical device** with the latest iOS. It starts at the Home Screen with the app launch and shows the typical flow, plus login/registration/account deletion, user-generated content with report/block, and paid content, if the app has them. Say explicitly which of these the app doesn't have.
+  2. The app's purpose and target audience: the problem it solves and its value.
+  3. How to reach the main features, with demo login credentials (one per account type) or sample files if needed.
+  4. Every external service used for core functionality (backend, auth, payments, analytics, ads, AI, data providers), or "none".
+  5. Regional differences in features or content, or confirmation that it's the same everywhere. Mention availability exclusions and why.
+  6. Licences or credentials for regulated industries or third-party material, or "not applicable".
+- Keep the text in each app's own repo (suggested path: `store/app-review-notes.txt`; create it if missing), up to date with that app, and build it from the code (check for network calls and SDKs; don't guess).
+- The recording needs the owner's physical iPhone. Ask for it before submission, not after.
+- After replying to an App Review message, check the status shows **Waiting for Review**. If it's Rejected or Unresolved, press Resubmit/Update Review. If it's been waiting more than ~5 days, use developer.apple.com/contact/app-store → App Review status inquiry. Don't remove it from review, because that loses its place in the queue.
+
 ## Context Re-Entry & Handoff Protocol
 
 I juggle multiple concurrent projects and agents. End every turn that involves code changes or a pending decision with this exact structure (skip it for quick questions and explanations):
