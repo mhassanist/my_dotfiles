@@ -47,6 +47,18 @@
   6. Licences or credentials for regulated industries or third-party material, or "not applicable".
 - Keep the text in each app's own repo (suggested path: `store/app-review-notes.txt`; create it if missing), up to date with that app, and build it from the code (check for network calls and SDKs; don't guess).
 - The recording needs the owner's physical iPhone. Ask for it before submission, not after.
+- App Store Connect lessons (first Kids app submission, 2026-12-04):
+  - Kids category (1.3 / 5.1.4): no third-party analytics that sends device IDs or location on iOS (Firebase/Google Analytics, Crashlytics, ads SDKs). If Android keeps it, ship it in an Android-only local plugin and check the .ipa for the SDK in the build lane. Firebase Remote Config still sends its installation ID: privacy label = Identifiers → Device ID, App Functionality, not linked, no tracking. The privacy policy must say the same, and be live before submitting.
+  - No unlock or reviewer codes on iOS (3.1.1): Apple's reviewers use Sandbox purchases.
+  - The App Store version string must match the build's version (App Store Connect defaults to 1.0).
+  - Screenshots: App Store Connect asked for iPhone "medium display" 1206×2622 (iPhone 17) and refused 6.9" 1320×2868; iPad 13" 2064×2752. Check the sizes App Store Connect asks for before rendering.
+  - Subscription review screenshot: the device's own size can be refused (iPhone 11's 828×1792); scale to a listed size with the same aspect (1242×2688).
+  - First subscription: the app version, the subscription **and** its subscription group all go into the same draft submission ("Add for Review" on each), or Submit stays blocked.
+  - Notes are limited to 4,000 characters.
+  - TestFlight purchases can't be cancelled or reset (they don't show in Settings → Subscriptions). Get every unsubscribed-state asset (paywall screenshot, recording) **before** subscribing; for another take use a second Apple ID under Media & Purchases, or a Sandbox tester with a direct Xcode install.
+  - Step-by-step instructions to the owner put irreversible steps (subscribe, delete, submit) after everything that needs the state before them, and say so explicitly.
+  - Uploading from the agent: the sandboxed shell can't use the Xcode account ("No Accounts"); after the owner signs into Xcode, export with `xcodebuild -exportArchive` (`method app-store-connect`, `destination upload`) outside the sandbox.
+  - Made for Kids apps can't be on visionOS (untick Vision Pro), and mainland China needs licences we don't have (exclude it).
 - After replying to an App Review message, check the status shows **Waiting for Review**. If it's Rejected or Unresolved, press Resubmit/Update Review. If it's been waiting more than ~5 days, use developer.apple.com/contact/app-store → App Review status inquiry. Don't remove it from review, because that loses its place in the queue.
 
 ## Context Re-Entry & Handoff Protocol
@@ -99,3 +111,9 @@ Project state lives in `memory/`, in the repo. Any agent or engineer can pick up
 - **When you choose between options:** add an entry to `decision.md` (append only, never rewrite old entries).
 - **A fact that stays true** (a convention, a gotcha) goes in the repo's `AGENTS.md`, not in `memory/`.
 - Commit `memory/` with the code it describes.
+
+## Learn from review findings
+- Every bug or defect a reviewer finds (task review, final review, owner, device test) and that gets fixed becomes a lesson in the repo's `AGENTS.md` under `## Lessons learned`: one line, "trap → rule to follow", general enough to apply next time (not a description of the one fix).
+- Add the lesson in the same change as the fix. If a similar lesson already exists, sharpen it instead of adding a duplicate.
+- Read `## Lessons learned` before starting work in a repo, and pass the relevant lessons to any subagent (implementer or reviewer) in its prompt.
+- If the repo has no `AGENTS.md`, create one with just that section.
